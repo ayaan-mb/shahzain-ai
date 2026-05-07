@@ -2,64 +2,50 @@
 
 SHAHZAIN AI is a premium full-stack AI platform inspired by ChatGPT-style product UX with a futuristic yellow-white design system, modern dashboard, and streaming-ready backend.
 
-## What is included
-- Production-style monorepo structure (`frontend` + `backend`)
-- Futuristic landing page with hero, trust, feature grid, demo, testimonials, pricing, and premium footer
-- ChatGPT-like dashboard with sidebar, suggestions, markdown messages, copy/regenerate actions, voice/file controls
-- Secure backend scaffold using JWT auth middleware and protected streaming chat endpoint
-- OpenAI streaming Server-Sent Events route pattern for real-time token delivery
+## Quick Start (Fix for "localhost refused to connect")
+Run these commands exactly from repository root:
 
-## Tech Stack
-### Frontend
-- Next.js 14, React 18, TypeScript
-- Tailwind CSS + custom design tokens
-- Framer Motion animations
-
-### Backend
-- Node.js, Express, TypeScript
-- MongoDB (Mongoose)
-- JWT authentication
-- OpenAI SDK streaming
-
-## Structure
-- `frontend/src/app/page.tsx`: landing page
-- `frontend/src/app/dashboard/page.tsx`: AI dashboard
-- `frontend/src/components/landing/sections.tsx`: complete marketing sections
-- `frontend/src/components/chat/chat-ui.tsx`: platform chat UI
-- `backend/src/server.ts`: API bootstrap
-- `backend/src/routes/auth.routes.ts`: token login scaffold
-- `backend/src/routes/chat.routes.ts`: protected AI streaming route
-- `backend/src/middleware/auth.middleware.ts`: JWT gate
-
-## Setup
-1) Install dependencies
 ```bash
-cd frontend && npm install
-cd ../backend && npm install
+npm install
+npm run install:all
+npm run dev
 ```
 
-2) Configure backend env
+Then open:
+- Frontend: `http://localhost:3000`
+- Dashboard: `http://localhost:3000/dashboard`
+- Backend health: `http://localhost:5000/health`
+
+> If port 3000 is busy, Next.js may switch to 3001 automatically. Check terminal output.
+
+## Why it failed earlier
+- The apps were not started from a single root command.
+- Backend could stop if MongoDB was unavailable.
+
+This update adds a root-level dev runner and demo-safe DB startup.
+
+## Stack
+- Frontend: Next.js 14, React 18, TypeScript, Tailwind CSS, Framer Motion
+- Backend: Node.js, Express, TypeScript, OpenAI SDK
+- DB: MongoDB (optional in demo mode)
+
+## Structure
+- `frontend/`: landing + dashboard app
+- `backend/`: API server with auth + streaming route
+
+## Environment
+Copy and edit:
 ```bash
 cp backend/.env.example backend/.env
 ```
 
-3) Run apps
-```bash
-cd backend && npm run dev
-cd frontend && npm run dev
-```
+For AI streaming endpoint:
+- set `OPENAI_API_KEY`
+- optionally set `OPENAI_MODEL` (default: `gpt-4.1-mini`)
+- call `/api/auth/login` first to receive token
+- pass `Authorization: Bearer <token>` to `/api/chat/stream`
 
-## API quick reference
-- `POST /api/auth/login`
-  - body: `{ "email": "you@example.com" }`
-  - response: `{ token, user }`
-
-- `POST /api/chat/stream` (requires `Authorization: Bearer <token>`)
-  - body: `{ "messages": [{"role":"user","content":"Hello"}] }`
-  - response: text/event-stream chunks + `[DONE]`
-
-## Next production upgrades
-- Add persistent user/chat/message Mongo models
-- Add Google OAuth verification flow
-- Add request validation (zod), rate limit, logging, and observability
-- Add tests (frontend component tests + backend integration tests)
+## Scripts
+- `npm run dev` → run frontend + backend together
+- `npm run dev:frontend`
+- `npm run dev:backend`
