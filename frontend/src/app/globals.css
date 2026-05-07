@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light dark; }
+body { @apply bg-brand-softBlack text-white antialiased; }
+.glass { @apply backdrop-blur-xl bg-white/10 border border-white/20; }
